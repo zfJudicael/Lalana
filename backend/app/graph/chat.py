@@ -126,7 +126,7 @@ def analyze(state: ChatState) -> dict:
         "route": result.route,
         "route_reason": result.reason,
         "standalone_question": result.standalone_question,
-        # reset per-turn fields (the checkpointer keeps the previous turn's values)
+        
         "passages": [],
         "sources": [],
         "tool_calls_log": [],
