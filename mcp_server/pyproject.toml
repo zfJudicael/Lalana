@@ -1,0 +1,8 @@
+[project]
+name = "mcp-server"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fastmcp[apps]>=4.2.10",
+    "httpx>=0.29.0",
+]
