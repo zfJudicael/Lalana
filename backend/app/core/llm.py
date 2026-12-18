@@ -1,4 +1,4 @@
-from langchain import BaseChatModel
+from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_openrouter import ChatOpenRouter
 from langchain_groq import ChatGroq
 from app.core.config import settings
