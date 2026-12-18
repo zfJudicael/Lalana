@@ -1,0 +1,21 @@
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+ENV/
+
+# ==============================
+# Variables d'environnement
+# ==============================
+.env
+.env.*
+!.env.example
