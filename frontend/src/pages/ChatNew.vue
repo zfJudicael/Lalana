@@ -18,6 +18,10 @@
 
         <div class="mx-auto w-full max-w-3xl">
           <form class="flex flex-col gap-2" @submit.prevent>
+            <label for="chat-message-input" class="hidden">
+                Votre question sur le Code de la Route
+            </label>
+
             <div
               class="flex items-end justify-center gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs transition-colors focus-within:border-blue-700 focus-within:ring-2 focus-within:ring-blue-700/15"
             >

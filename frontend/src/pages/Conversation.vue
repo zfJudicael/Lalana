@@ -38,7 +38,7 @@
         <div class="border-t border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur-md sm:px-6 sm:py-4">
           <div class="mx-auto w-full max-w-3xl">
             <form class="flex flex-col gap-2" @submit.prevent>
-              <label for="chat-message-input" class="visually-hidden">
+              <label for="chat-message-input" class="hidden">
                 Votre question sur le Code de la Route
               </label>
 
