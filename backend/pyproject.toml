@@ -4,4 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi[standard]>=0.168.3",
+    "langchain>=1.7.0",
+    "langchain-groq>=1.2.1",
+    "langchain-openrouter>=0.3.0",
 ]
