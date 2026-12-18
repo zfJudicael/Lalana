@@ -18,13 +18,12 @@
           color="neutral"
           variant="ghost"
           size="md"
+          :icon="open ? 'biskit:close' : 'lucide:menu'"
           class="lg:hidden"
           :aria-label="open ? 'Fermer le menu du chat' : 'Ouvrir le menu du chat'"
           :aria-expanded="open"
           @click="toggle"
-        >
-          <UIcon :name="open ? 'x' : 'lucide:menu'" size-class="size-5" />
-        </UButton>
+        />
       </template>
 
       <template #header="{ collapsed }">

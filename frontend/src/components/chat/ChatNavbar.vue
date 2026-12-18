@@ -23,7 +23,7 @@ withDefaults(
         :aria-expanded="Boolean(sidebarOpen?.value)"
         @click="toggleSidebar?.()"
       >
-        <UIcon :name="sidebarOpen?.value ? 'x' : 'menu'" size-class="size-5" />
+        <UIcon :name="sidebarOpen?.value ? 'biskit:close' : 'lucide:menu'" class="size-5" />
       </UButton>
     </template>
 
@@ -32,6 +32,7 @@ withDefaults(
         type="button"
         color="neutral"
         variant="ghost"
+        icon="lucide:menu"
         size="md"
         class="hidden lg:inline-flex"
         :aria-label="
@@ -41,9 +42,7 @@ withDefaults(
         "
         :aria-expanded="!sidebarCollapsed?.value"
         @click="collapseSidebar?.(!sidebarCollapsed?.value)"
-      >
-        <LalanaIcon name="menu" size-class="size-5" />
-      </UButton>
+      />
     </template>
 
     <template #title>
