@@ -88,11 +88,16 @@ L'interface est accessible sur `http://localhost:5173` (et la documentation Swag
 
 La décision de routage et les appels d'outils sont journalisés dans le logger `lalana.graph`. Les conversations et messages sont stockés en SQLite (`backend/app/data/db.sqlite` et `checkpoints.sqlite`).
 
-### Outils MCP (`mcp_server/src/server.py`)
+### Fonctions MCP appelées par le graph (`mcp_server/src/server.py`)
 
-- **Météo (Open-Meteo)** : `get_madagascar_weather`, `get_madagascar_forecast`
-- **Freinage** : `stopping_distance`, `max_safe_speed`
-- **Ressource & Prompt** : `lalana://braking/surfaces`, `driving_safety_briefing`
+Sur les routes `mcp` et `hybrid`, le nœud `agent_tools` découvre automatiquement via `list_tools()` les 4 outils suivants et laisse le LLM choisir lequel appeler :
+
+- `stopping_distance(speed_kmh, surface="sec", reaction_time_s=1.0)` — calcule les distances de réaction, de freinage et d'arrêt (`sec`, `mouille`, `gravier`, `boue`).
+- `max_safe_speed(available_distance_m, surface="sec", reaction_time_s=1.0)` — calcule la vitesse maximale (km/h) pour s'arrêter sur une distance donnée.
+- `get_madagascar_weather(city="Antananarivo")` — retourne la météo actuelle d'une ville de Madagascar (Open-Meteo).
+- `get_madagascar_forecast(city="Antananarivo", days=3)` — retourne les prévisions météo sur 1 à 7 jours pour une ville de Madagascar.
+
+*(Le serveur MCP expose aussi la ressource `lalana://braking/surfaces` et le prompt `driving_safety_briefing` pour les clients MCP compatibles.)*
 
 ---
 
