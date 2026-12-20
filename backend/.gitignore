@@ -26,3 +26,5 @@ ENV/
 
 app/data/vectorstore/**
 app/data/checkpoints/**
+
+app/data/db.sqlite
