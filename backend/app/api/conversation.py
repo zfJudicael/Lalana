@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.models import Conversation, Message
 from app.schemas.schema import ChatRequest, ConversationOut, MessageOut
-from app.graph.chat import chat as run_chat, checkpointer
+from app.graph.chat import chat as run_chat, get_checkpointer
 from app.core.models import utcnow
 
 router = APIRouter(prefix="/conversations", tags=["conversations"])
@@ -34,7 +34,7 @@ def get_messages(conv_id: str, db: Session = Depends(get_db)):
     return get_conv(db, conv_id).messages
 
 @router.post("/{conv_id}")
-def chat(conv_id: str, req: ChatRequest, db: Session = Depends(get_db)):
+async def chat(conv_id: str, req: ChatRequest, db: Session = Depends(get_db)):
     conv = get_conv(db, conv_id)
 
     user_msg = Message(conversation_id=conv.id, role="user", content=req.message)
@@ -42,7 +42,7 @@ def chat(conv_id: str, req: ChatRequest, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(user_msg)
 
-    result = run_chat(req.message, thread_id=str(conv.id))
+    result = await run_chat(req.message, thread_id=str(conv.id))
     answer = result["reply"]
     sources = result["sources"]
 
@@ -58,8 +58,8 @@ def chat(conv_id: str, req: ChatRequest, db: Session = Depends(get_db)):
     }
 
 @router.delete("/{conv_id}", status_code=204)
-def delete_conversation(conv_id: str, db: Session = Depends(get_db)):
+async def delete_conversation(conv_id: str, db: Session = Depends(get_db)):
     conv = get_conv(db, conv_id)
     db.delete(conv)
     db.commit()
-    checkpointer.delete_thread(conv_id)   # nettoie aussi les checkpoints LangGraph
+    await get_checkpointer().adelete_thread(conv_id)   # nettoie aussi les checkpoints LangGraph

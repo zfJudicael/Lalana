@@ -6,10 +6,10 @@
             >
                 <p>{{ props.message.content }}</p>
 
-                <div class="mt-3 flex flex-wrap items-center gap-2"
+                <div class="mt-3 flex flex-wrap items-top gap-2"
                     v-if="props.message.sources && props.message.sources.length > 0"
                 >
-                    <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 mt-1">
                       Sources :
                     </span>
                     <ul class="border border-blue-200 bg-blue-50 text-xs rounded font-semibold text-blue-800">
