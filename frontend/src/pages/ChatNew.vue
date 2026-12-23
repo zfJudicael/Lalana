@@ -19,7 +19,7 @@
         <div class="mx-auto w-full max-w-3xl">
           <MessageForm
             v-model:message="message"
-            v-model:isSending="isLoading"
+            :isLoading="isLoading"
             @sendMessage="startConversation"
           />
         </div>

@@ -29,15 +29,16 @@
                 icon="lucide:arrow-right"
                 aria-label="Envoyer le message"
                 class="min-h-10 shrink-0 rounded-xl"
-                :disabled="message.trim().length == 0 || isSending"
+                :disabled="message.trim().length == 0 || isLoading"
                 @click="$emit('sendMessage')"
+                :loading="isLoading"
             />
         </div>
     </form>
 </template>
 
 <script setup lang="ts">
-const isSending = defineModel('isSending', { 
+const isLoading = defineModel('isLoading', { 
     type: Boolean,
     required: true,
     default: false
