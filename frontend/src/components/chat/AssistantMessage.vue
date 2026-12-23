@@ -4,8 +4,9 @@
             <div
                 class="rounded-2xl rounded-tl-sm text-sm text-slate-800"
             >
-                <p>{{ props.message.content }}</p>
-
+                <div class="prose prose-slate max-w-none"
+                    v-html="useRenderMarkdown(props.message.content)"
+                />
                 <div class="mt-3 flex flex-wrap items-top gap-2"
                     v-if="props.message.sources && props.message.sources.length > 0"
                 >
@@ -25,6 +26,7 @@
 
 <script setup lang="ts">
 import type { IMessage } from '@/interfaces/IMessage';
+import useRenderMarkdown from '@/composables/renderMarkdown';
 
 const props = defineProps<{
     message: IMessage
