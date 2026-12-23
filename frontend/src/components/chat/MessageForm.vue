@@ -20,6 +20,10 @@
                 :ui="{
                     base: 'bg-transparent px-2 py-2 text-sm text-slate-900 placeholder:text-slate-500',
                 }"
+                @keydown.enter.exact.prevent="()=>{
+                    if(message.trim().length > 0 && !isLoading) $emit('sendMessage')
+                }"
+                @keydown.shift.enter.stop
             />
     
             <UButton
