@@ -37,49 +37,19 @@
       <template #footer>
         <div class="border-t border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur-md sm:px-6 sm:py-4">
           <div class="mx-auto w-full max-w-3xl">
-            <form class="flex flex-col gap-2" @submit.prevent>
-              <label for="chat-message-input" class="hidden">
-                Votre question sur le Code de la Route
-              </label>
+            <MessageForm
+              v-model:message="message"
+              :isLoading="isSending"
+              @sendMessage="sendMessage"
+            />
 
-              <div
-                class="flex items-end gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-2 transition-colors focus-within:border-blue-700 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-700/15"
-              >
-                <UTextarea
-                  id="chat-message-input"
-                  v-model="message"
-                  variant="none"
-                  :rows="1"
-                  :maxrows="5"
-                  autoresize
-                  fixed
-                  placeholder="Posez votre question..."
-                  class="min-w-0 flex-1"
-                  :ui="{
-                    base: 'bg-transparent px-2 py-2 text-sm text-slate-900 placeholder:text-slate-500',
-                  }"
-                />
-
-                <UButton
-                  type="submit"
-                  color="primary"
-                  size="lg"
-                  icon="lucide:arrow-right"
-                  aria-label="Envoyer le message"
-                  class="min-h-10 shrink-0 rounded-xl"
-                  :disabled="message.trim().length == 0 || isSending"
-                  @click="sendMessage"
-                />
-              </div>
-
-              <p class="flex items-center justify-between gap-2 px-1 text-xs text-slate-500">
-                <span>Entrée pour envoyer · Maj + Entrée pour un retour à la ligne</span>
-                <span class="hidden items-center gap-1 sm:inline-flex">
-                  <UIcon name="lucide:scale" size-class="size-3.5 text-blue-700" />
-                  <span>Basé sur la Loi n° 2017-002</span>
-                </span>
-              </p>
-            </form>
+            <p class="flex items-center justify-between gap-2 px-1 text-xs text-slate-500">
+              <span>Entrée pour envoyer · Maj + Entrée pour un retour à la ligne</span>
+              <span class="hidden items-center gap-1 sm:inline-flex">
+                <UIcon name="lucide:scale" size-class="size-3.5 text-blue-700" />
+                <span>Basé sur la Loi n° 2017-002</span>
+              </span>
+            </p>
           </div>
         </div>
       </template>
@@ -89,6 +59,7 @@
 <script setup lang="ts">
 import { conversationsApi } from '@/api/conversation.api';
 import ChatNavbar from '@/components/chat/ChatNavbar.vue'
+import MessageForm from '@/components/chat/MessageForm.vue'
 import type { IMessage } from '@/interfaces/IMessage';
 
 import { computed, nextTick, onMounted, ref, watch } from 'vue';

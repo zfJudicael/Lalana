@@ -17,42 +17,11 @@
         </div>
 
         <div class="mx-auto w-full max-w-3xl">
-          <form class="flex flex-col gap-2" @submit.prevent>
-            <label for="chat-message-input" class="hidden">
-                Votre question sur le Code de la Route
-            </label>
-
-            <div
-              class="flex items-end justify-center gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs transition-colors focus-within:border-blue-700 focus-within:ring-2 focus-within:ring-blue-700/15"
-            >
-              <UTextarea
-                v-model="message"
-                id="chat-message-input"
-                variant="none"
-                :rows="1"
-                :maxrows="5"
-                autoresize
-                fixed
-                placeholder="Posez votre question..."
-                class="min-w-0 flex-1"
-                :ui="{
-                  base: 'bg-transparent px-2 py-2 text-sm text-slate-900 placeholder:text-slate-500',
-                }"
-              />
-
-              <UButton
-                type="submit"
-                color="primary"
-                :disabled="message.trim().length == 0"
-                size="lg"
-                icon="lucide:arrow-right"
-                aria-label="Envoyer le message"
-                class="min-h-10 shrink-0 rounded-xl"
-                @click="startConversation"
-                :loading="isLoading"
-              />
-            </div>
-          </form>
+          <MessageForm
+            v-model:message="message"
+            :isLoading="isLoading"
+            @sendMessage="startConversation"
+          />
         </div>
       </div>
     </template>
@@ -63,6 +32,7 @@
 import { conversationsApi } from '@/api/conversation.api';
 import ChatNavbar from '@/components/chat/ChatNavbar.vue';
 import { useConversationsStore } from '@/stores/conversations';
+import MessageForm from '@/components/chat/MessageForm.vue'
 import { ref } from 'vue';
 import { useRouter } from 'vue-router'
 
